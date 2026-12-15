@@ -9,15 +9,15 @@
 <meta property="og:description" content="12.19 SAT 3PM · 강남역 부근 · 10명 추첨 · 무료">
 <meta property="og:image" content="https://jinhorus-crypto.github.io/akong/img/hero.jpg">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d5c52">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
 :root{--ink:#10201d;--sub:#5c6b67;--gray:#eef3f1;--line:#dfe5e1;--violet:#0d5c52;--salmon:#2fbf8f;
-  --grad:linear-gradient(90deg,#0a463f 0%,#0d5c52 28%,#0a7a68 58%,#2fbf8f 85%,#7fe0c6 100%);
-  --deep:linear-gradient(135deg,#0a463f 0%,#0d5c52 40%,#0a7a68 75%,#2fbf8f 100%)}
+  --mint:#3ecf8e;--grad:linear-gradient(90deg,#0b3d36 0%,#0d5c52 38%,#1f9e78 70%,#3ecf8e 100%);
+  --deep:linear-gradient(160deg,#0a3a33 0%,#0d5c52 60%,#14705f 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:#fff;color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;letter-spacing:-.015em;overflow-x:hidden}
@@ -42,9 +42,9 @@ header{position:relative;z-index:0}
 .pre b{color:var(--ink)}
 h1{font-size:31px;font-weight:800;line-height:1.28;margin-top:16px;letter-spacing:-.035em}
 h1 span{display:block;font-size:19px;font-weight:700;color:var(--sub);margin-top:6px}
-h1 span em{font-style:normal;color:var(--ink)}
+h1 span em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 58%,rgba(62,207,142,.38) 58%)}
 .chip{display:inline-flex;gap:6px;align-items:center;margin-top:20px;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--gray)}
-.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--violet)}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
 .sec{margin-top:58px}
 .label{font-family:Manrope,sans-serif;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
 .label i{font-style:normal;font-weight:500;color:var(--sub);font-size:12px}
@@ -64,7 +64,9 @@ h1 span em{font-style:normal;color:var(--ink)}
 .info div{background:var(--gray);border-radius:14px;padding:16px}
 .info small{display:block;font-family:Manrope,sans-serif;font-weight:700;font-size:11px;letter-spacing:.04em;color:var(--sub);text-transform:uppercase}
 .info strong{display:block;font-size:17px;font-weight:800;margin-top:2px;letter-spacing:-.03em}
-.quote{margin-top:58px;display:grid;grid-template-columns:42% 1fr;border-radius:18px;overflow:hidden;background:var(--deep);color:#fff}
+.quote{margin-top:58px;display:grid;grid-template-columns:42% 1fr;border-radius:18px;overflow:hidden;color:#fff;
+  background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/28px 28px,var(--deep)}
+.quote p.s{color:var(--mint)}
 .quote img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5}
 .quote div{padding:20px 18px;display:flex;flex-direction:column;justify-content:flex-end}
 .quote p{font-size:15.5px;font-weight:700;line-height:1.6;letter-spacing:-.02em}
@@ -91,8 +93,8 @@ textarea{min-height:120px;resize:vertical}
 .err{display:none;color:#e5484d;font-size:12.5px;font-weight:600;margin-top:6px}
 .f.bad .err{display:block}
 .f.bad input[type=text],.f.bad input[type=tel],.f.bad textarea{border-color:#e5484d;background:#fff}
-button{position:relative;width:100%;border:0;border-radius:14px;padding:18px;font:inherit;font-size:16.5px;font-weight:800;background:var(--ink);color:#fff;cursor:pointer;overflow:hidden;transition:transform .15s,opacity .2s}
-button:after{content:"";position:absolute;inset:0;background:var(--deep);opacity:0;transition:opacity .3s}
+button{position:relative;width:100%;border:0;border-radius:14px;padding:18px;font:inherit;font-size:16.5px;font-weight:800;background:var(--mint);color:#062b25;cursor:pointer;overflow:hidden;transition:transform .15s,opacity .2s}
+button:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3ecf8e,#7fe0c6);opacity:0;transition:opacity .3s}
 button span{position:relative;z-index:1}
 button:hover:after,button:active:after{opacity:1}
 button:active{transform:scale(.985)}
@@ -119,9 +121,11 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display
   <section class="sec">
     <p class="label">Program<i>Special Class + Meet-up</i></p>
     <div class="prog">
-      <div class="row"><span class="n">01</span><h3>자청 X 진호 AI 특강<small>오후 3시</small></h3>
-        <p>어디서도 들을 수 없는, 돈 주고도 못 듣는 AI 특강. AI로 콘텐츠 만들고 편집하는 법까지 — <a href="https://instagram.com/jachung__" target="_blank" rel="noopener">@jachung__</a> &amp; <a href="https://instagram.com/jinhorus" target="_blank" rel="noopener">@jinhorus</a></p></div>
-      <div class="row"><span class="n">02</span><h3>아콩이랑 밥 먹기<small>선택</small></h3>
+      <div class="row"><span class="n">01</span><h3>AI 시대, 돈 버는 사람들의 생각법<small>자청</small></h3>
+        <p>똑같이 AI 쓰는데 누구는 돈 벌고 누구는 구경만 할까? 역행자식으로 AI 기회 잡는 법 — <a href="https://instagram.com/jachung__" target="_blank" rel="noopener">@jachung__</a></p></div>
+      <div class="row"><span class="n">02</span><h3>사진 한 장으로 릴스까지, AI 콘텐츠<small>진호</small></h3>
+        <p>AI로 영상 만들고, 캡션·DM·협찬 제안까지 손 안 대고 끝내는 법. 직접 돌리는 걸 그대로 보여줄게 — <a href="https://instagram.com/jinhorus" target="_blank" rel="noopener">@jinhorus</a></p></div>
+      <div class="row"><span class="n">03</span><h3>아콩이랑 밥 먹기<small>선택</small></h3>
         <p><img class="av" src="img/profile.jpg" alt="" width="38" height="38">특강 끝나고 다 같이 밥 먹으면서 수다 떨자! 팬밋업에 특강 얹은 느낌 🍚 — <a href="https://instagram.com/sia.akong" target="_blank" rel="noopener">@sia.akong</a></p></div>
     </div>
   </section>
