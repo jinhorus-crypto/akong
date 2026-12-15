@@ -146,8 +146,6 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display
         <input id="name" type="text" autocomplete="name" placeholder="콩주"><p class="err">이름을 적어줘!</p></div>
       <div class="f" data-k="insta"><label for="insta">인스타 주소 <b class="req">필수</b> <span class="h">당첨되면 DM으로 연락할게</span></label>
         <input id="insta" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="instagram.com/아이디 또는 @아이디"><p class="err">인스타 주소나 아이디를 정확히 적어줘! (예: instagram.com/sia.akong)</p></div>
-      <div class="f" data-k="phone"><label for="phone">휴대폰 번호 <span class="h">당일 연락용</span></label>
-        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="err">010-0000-0000 형식으로 적어줘!</p></div>
       <div class="f" data-k="channel"><label for="channel">다른 채널 <span class="h">유튜브·틱톡 등 있으면 (선택)</span></label>
         <input id="channel" type="text" autocapitalize="off" placeholder="youtube.com/@..."></div>
       <div class="f" data-k="level"><span class="q">지금 편집 실력은?</span>
@@ -165,7 +163,7 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display
           <input type="radio" name="photo" id="p2" value="비동의"><label for="p2">얼굴은 빼줘</label>
         </div><p class="err">하나 골라줘!</p></div>
       <div class="f" data-k="attend"><label class="chk"><input type="checkbox" id="attend"><span><b>12/19(토) 오후 3–5시, 꼭 올 수 있어</b><br>추첨으로 10명만 가는 거라 당첨되고 못 오면 다른 친구가 기회를 잃어 🥲</span></label><p class="err">참석 가능할 때만 신청할 수 있어!</p></div>
-      <div class="f" data-k="agree"><label class="chk"><input type="checkbox" id="agree"><span><b>개인정보 수집·이용 동의 (필수)</b><br>이름·인스타·연락처·채널을 추첨과 당일 안내에만 쓰고, 행사 끝나고 1개월 안에 지울게.</span></label><p class="err">동의해야 신청할 수 있어!</p></div>
+      <div class="f" data-k="agree"><label class="chk"><input type="checkbox" id="agree"><span><b>개인정보 수집·이용 동의 (필수)</b><br>이름·인스타·채널을 추첨과 당일 안내에만 쓰고, 행사 끝나고 1개월 안에 지울게. 신청 명단(이름·인스타)은 추첨 확인용으로 링크 공개될 수 있어.</span></label><p class="err">동의해야 신청할 수 있어!</p></div>
       <button id="go" type="submit"><span>신청하기</span></button>
       <p class="dl" id="dl">마감 12/17(수) 밤 12시 · 추첨 발표 12/18(목) 인스타 DM</p>
     </form>
@@ -184,7 +182,6 @@ const $=id=>document.getElementById(id);
 function showOnly(id){["formbox","done","closed"].forEach(x=>$(x).style.display=x===id?"block":"none")}
 if(Date.now()>DEADLINE) showOnly("closed");
 else{const h=Math.ceil((DEADLINE-Date.now())/36e5); if(h<=48) $("dl").textContent="마감까지 "+(h>24?Math.floor(h/24)+"일 ":"")+(h%24)+"시간 남았어 ⏰ · 추첨 발표 12/18(목) 인스타 DM";}
-$("phone").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").slice(0,11);e.target.value=d.length>7?d.replace(/(\d{3})(\d{3,4})(\d{4})/,"$1-$2-$3"):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
 document.querySelectorAll(".f input,.f textarea").forEach(el=>el.addEventListener("input",()=>el.closest(".f").classList.remove("bad")));
 const radio=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||"";
 $("f").addEventListener("submit",async e=>{
@@ -193,8 +190,8 @@ $("f").addEventListener("submit",async e=>{
   let insta=$("insta").value.trim().replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[\/?#].*$/,"").trim();
   const igOk=/^[A-Za-z0-9._]{1,30}$/.test(insta);
   if(igOk) insta="@"+insta;
-  const v={name:$("name").value.trim(),insta,phone:$("phone").value.trim(),channel:$("channel").value.trim()||"없음",level:radio("level"),reason:$("reason").value.trim(),photo:radio("photo"),attend:$("attend").checked,agree:$("agree").checked};
-  const ok={name:!!v.name,insta:igOk,phone:/^01\d-?\d{3,4}-?\d{4}$/.test(v.phone),channel:true,level:!!v.level,reason:!!v.reason,photo:!!v.photo,attend:v.attend,agree:v.agree};
+  const v={name:$("name").value.trim(),insta,phone:"-",channel:$("channel").value.trim()||"없음",level:radio("level"),reason:$("reason").value.trim(),photo:radio("photo"),attend:$("attend").checked,agree:$("agree").checked};
+  const ok={name:!!v.name,insta:igOk,channel:true,level:!!v.level,reason:!!v.reason,photo:!!v.photo,attend:v.attend,agree:v.agree};
   let first=null;
   document.querySelectorAll(".f").forEach(f=>{const bad=!ok[f.dataset.k];f.classList.toggle("bad",bad);if(bad&&!first)first=f});
   if(first){first.scrollIntoView({behavior:"smooth",block:"center"});return}
