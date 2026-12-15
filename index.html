@@ -72,6 +72,7 @@ h1 span em{font-style:normal;color:var(--ink)}
 form{margin-top:4px}
 .f{margin-bottom:22px}
 .f>label,.f>.q{display:block;font-size:14.5px;font-weight:700;margin-bottom:9px}
+.req{font-size:11px;font-weight:700;color:#fff;background:var(--violet);border-radius:4px;padding:1px 5px;margin-left:2px;vertical-align:2px}
 .f .h{font-weight:500;color:var(--sub);font-size:12.5px;margin-left:4px}
 input[type=text],input[type=tel],textarea{width:100%;background:var(--gray);border:1.5px solid transparent;border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:14px 15px;outline:none;transition:border .2s,background .2s}
 input::placeholder,textarea::placeholder{color:#a9aab2}
@@ -143,12 +144,12 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display
     <form id="f" novalidate>
       <div class="f" data-k="name"><label for="name">이름 <span class="h">닉네임도 OK</span></label>
         <input id="name" type="text" autocomplete="name" placeholder="콩주"><p class="err">이름을 적어줘!</p></div>
-      <div class="f" data-k="insta"><label for="insta">인스타 아이디 <span class="h">선발 연락은 DM으로 갈 거야</span></label>
-        <input id="insta" type="text" autocapitalize="off" autocorrect="off" placeholder="@sia.akong"><p class="err">인스타 아이디를 적어줘!</p></div>
+      <div class="f" data-k="insta"><label for="insta">인스타 주소 <b class="req">필수</b> <span class="h">이걸로 보고 뽑고, DM으로 연락할게</span></label>
+        <input id="insta" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="instagram.com/아이디 또는 @아이디"><p class="err">인스타 주소나 아이디를 정확히 적어줘! (예: instagram.com/sia.akong)</p></div>
       <div class="f" data-k="phone"><label for="phone">휴대폰 번호 <span class="h">당일 연락용</span></label>
         <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="err">010-0000-0000 형식으로 적어줘!</p></div>
-      <div class="f" data-k="channel"><label for="channel">운영 중인 채널 링크 <span class="h">없으면 '없음'</span></label>
-        <input id="channel" type="text" autocapitalize="off" placeholder="instagram.com/..."><p class="err">채널 링크나 '없음'을 적어줘!</p></div>
+      <div class="f" data-k="channel"><label for="channel">다른 채널 <span class="h">유튜브·틱톡 등 있으면 (선택)</span></label>
+        <input id="channel" type="text" autocapitalize="off" placeholder="youtube.com/@..."></div>
       <div class="f" data-k="level"><span class="q">지금 편집 실력은?</span>
         <div class="pills">
           <input type="radio" name="level" id="l1" value="완전 처음이에요"><label for="l1">완전 처음</label>
@@ -189,10 +190,11 @@ const radio=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();
   if(Date.now()>DEADLINE){showOnly("closed");return}
-  let insta=$("insta").value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/[\/?].*$/,"");
-  if(insta&&!insta.startsWith("@")) insta="@"+insta;
-  const v={name:$("name").value.trim(),insta,phone:$("phone").value.trim(),channel:$("channel").value.trim(),level:radio("level"),reason:$("reason").value.trim(),photo:radio("photo"),attend:$("attend").checked,agree:$("agree").checked};
-  const ok={name:!!v.name,insta:v.insta.length>1,phone:/^01\d-?\d{3,4}-?\d{4}$/.test(v.phone),channel:!!v.channel,level:!!v.level,reason:!!v.reason,photo:!!v.photo,attend:v.attend,agree:v.agree};
+  let insta=$("insta").value.trim().replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[\/?#].*$/,"").trim();
+  const igOk=/^[A-Za-z0-9._]{1,30}$/.test(insta);
+  if(igOk) insta="@"+insta;
+  const v={name:$("name").value.trim(),insta,phone:$("phone").value.trim(),channel:$("channel").value.trim()||"없음",level:radio("level"),reason:$("reason").value.trim(),photo:radio("photo"),attend:$("attend").checked,agree:$("agree").checked};
+  const ok={name:!!v.name,insta:igOk,phone:/^01\d-?\d{3,4}-?\d{4}$/.test(v.phone),channel:true,level:!!v.level,reason:!!v.reason,photo:!!v.photo,attend:v.attend,agree:v.agree};
   let first=null;
   document.querySelectorAll(".f").forEach(f=>{const bad=!ok[f.dataset.k];f.classList.toggle("bad",bad);if(bad&&!first)first=f});
   if(first){first.scrollIntoView({behavior:"smooth",block:"center"});return}
