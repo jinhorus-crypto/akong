@@ -149,7 +149,7 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display
   <div class="quote"><img src="img/selfie.jpg" alt="아콩 셀카" width="600" height="750" loading="lazy"><div><p>특강 끝나고<br>나랑 밥<br>먹자! 🍚</p><p class="s">팬밋업에 특강<br>얹은 느낌이야 🫶</p><small>— 아콩</small></div></div>
 
   <section class="sec" id="apply">
-    <p class="label">Apply<i>마감 12.17 수 24:00</i></p>
+    <p class="label">Apply<i>마감 12.18 금 21:00</i></p>
     <div id="formbox">
     <form id="f" novalidate>
       <div class="f" data-k="name"><label for="name">이름 <span class="h">닉네임도 OK</span></label>
@@ -180,10 +180,10 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="f" data-k="attend"><label class="chk"><input type="checkbox" id="attend"><span><b>12/19(토) 오후 3시, 꼭 올 수 있어</b><br>추첨으로 10명만 가는 거라 당첨되고 못 오면 다른 친구가 기회를 잃어 🥲</span></label><p class="err">참석 가능할 때만 신청할 수 있어!</p></div>
       <div class="f" data-k="agree"><label class="chk"><input type="checkbox" id="agree"><span><b>개인정보 수집·이용 동의 (필수)</b><br>이름·인스타·채널을 추첨과 당일 안내에만 쓰고, 행사 끝나고 1개월 안에 지울게. 신청 명단(이름·인스타)은 추첨 확인용으로 링크 공개될 수 있어.</span></label><p class="err">동의해야 신청할 수 있어!</p></div>
       <button id="go" type="submit"><span>신청하기</span></button>
-      <p class="dl" id="dl">마감 12/17(수) 밤 12시 · 추첨 발표 12/18(목) 인스타 DM</p>
+      <p class="dl" id="dl">마감 12/18(금) 저녁 9시 · 결과 발표 12/18(금) 밤 인스타 DM</p>
     </form>
     </div>
-    <div class="done" id="done"><div class="mega">THANK<br>YOU</div><h3>신청 완료!</h3><p>12/18(목)에 10명 추첨해서<br>당첨되면 인스타 DM으로 연락 줄게 🍀</p></div>
+    <div class="done" id="done"><div class="mega">THANK<br>YOU</div><h3>신청 완료!</h3><p>12/18(금) 밤에 추첨해서<br>당첨되면 인스타 DM으로 연락 줄게 🍀</p></div>
     <div class="closed" id="closed"><div class="mega">CLOSED</div><h3>신청 마감됐어</h3><p>관심 가져줘서 고마워!<br>다음 클래스 열면 제일 먼저 알려줄게 🫶</p></div>
   </section>
 
@@ -192,11 +192,11 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display
 <script>
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfrSMT2Y7d9ERyVB4bidOa72zQDcTBVNHqkIyqEIE07f1hk5g/formResponse";
 const E={name:"entry.173867020",insta:"entry.2147206675",phone:"entry.1272951164",channel:"entry.1919045262",level:"entry.1035928721",reason:"entry.1977509028",opt:"entry.107216281",attend:"entry.800021005",agree:"entry.761896705",photo:"entry.454848608"};
-const DEADLINE=new Date("2026-12-17T23:59:59+09:00");
+const DEADLINE=new Date("2026-12-18T21:00:00+09:00");
 const $=id=>document.getElementById(id);
 function showOnly(id){["formbox","done","closed"].forEach(x=>$(x).style.display=x===id?"block":"none")}
 if(Date.now()>DEADLINE) showOnly("closed");
-else{const h=Math.ceil((DEADLINE-Date.now())/36e5); if(h<=48) $("dl").textContent="마감까지 "+(h>24?Math.floor(h/24)+"일 ":"")+(h%24)+"시간 남았어 ⏰ · 추첨 발표 12/18(목) 인스타 DM";}
+else{const h=Math.ceil((DEADLINE-Date.now())/36e5); if(h<=48) $("dl").textContent="마감까지 "+(h>24?Math.floor(h/24)+"일 ":"")+(h%24)+"시간 남았어 ⏰ · 추첨 발표 12/18(금) 밤 인스타 DM";}
 document.querySelectorAll(".f input,.f textarea").forEach(el=>el.addEventListener("input",()=>el.closest(".f").classList.remove("bad")));
 const radio=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||"";
 $("f").addEventListener("submit",async e=>{
